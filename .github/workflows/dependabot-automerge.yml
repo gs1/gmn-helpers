@@ -1,0 +1,41 @@
+---
+name: Dependabot auto-merge
+
+#
+#  Every dependency updated by Dependabot is a build, test, lint or
+#  documentation tool, or a CI action; none ships with the libraries. So
+#  each Dependabot pull request is set to merge itself once the required
+#  checks pass, leaving only those whose checks fail for attention.
+#
+#  The pull request's author is checked rather than github.actor, which is
+#  whoever triggered this run and so can be made to be Dependabot by someone
+#  else's pull request. The "[bot]" suffix is reserved for GitHub Apps, so
+#  no account can take Dependabot's login. Dependabot's own branches are in
+#  this repository, so a pull request from a fork is also refused.
+#
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  automerge:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.repository == 'gs1/gmn-helpers'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Enable auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"
