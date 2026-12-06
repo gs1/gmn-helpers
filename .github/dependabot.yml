@@ -1,5 +1,11 @@
 version: 2
 
+#
+#  Version updates wait a week after a release, so that a bad or compromised
+#  release is likely to be withdrawn before it is merged automatically.
+#  Security updates are not delayed, and are grouped like version updates.
+#
+
 updates:
 
   - package-ecosystem: npm
@@ -8,8 +14,14 @@ updates:
       interval: weekly
     commit-message:
       prefix: js
+    cooldown:
+      default-days: 7
     groups:
       js:
+        patterns:
+          - "*"
+      js-security:
+        applies-to: security-updates
         patterns:
           - "*"
 
@@ -19,8 +31,14 @@ updates:
       interval: weekly
     commit-message:
       prefix: java
+    cooldown:
+      default-days: 7
     groups:
       java:
+        patterns:
+          - "*"
+      java-security:
+        applies-to: security-updates
         patterns:
           - "*"
 
@@ -32,8 +50,14 @@ updates:
       interval: weekly
     commit-message:
       prefix: cs
+    cooldown:
+      default-days: 7
     groups:
       cs:
+        patterns:
+          - "*"
+      cs-security:
+        applies-to: security-updates
         patterns:
           - "*"
 
@@ -43,7 +67,13 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
+    cooldown:
+      default-days: 7
     groups:
       actions:
+        patterns:
+          - "*"
+      actions-security:
+        applies-to: security-updates
         patterns:
           - "*"
