@@ -9,18 +9,17 @@ on:
     paths:
       - "java/**"
       - ".github/**"
+  # Every pull request runs every workflow, since their jobs are required
+  # checks, which would otherwise never report and so block merging
   pull_request:
     branches: [master]
-    paths:
-      - "java/**"
-      - ".github/**"
 
 defaults:
   run:
     working-directory: java
 
 jobs:
-  build:
+  java:
     runs-on: ubuntu-latest
 
     steps:

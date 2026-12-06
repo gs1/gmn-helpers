@@ -6,11 +6,10 @@ on:
     paths:
       - "cs/**"
       - ".github/**"
+  # Every pull request runs every workflow, since their jobs are required
+  # checks, which would otherwise never report and so block merging
   pull_request:
     branches: [master]
-    paths:
-      - "cs/**"
-      - ".github/**"
 
 defaults:
   run:

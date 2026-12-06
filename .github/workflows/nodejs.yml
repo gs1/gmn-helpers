@@ -9,11 +9,10 @@ on:
     paths:
       - "js/**"
       - ".github/**"
+  # Every pull request runs every workflow, since their jobs are required
+  # checks, which would otherwise never report and so block merging
   pull_request:
     branches: [master]
-    paths:
-      - "js/**"
-      - ".github/**"
 
 defaults:
   run:
@@ -64,3 +63,17 @@ jobs:
         run: |
           npm run lint
 
+  # A single result for the whole workflow, for use as a required check that
+  # does not need updating whenever the test matrix changes
+  nodejs:
+    if: always()
+    needs: [build, lint]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check that every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
