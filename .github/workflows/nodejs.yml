@@ -71,7 +71,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Nothing is checked out, so the default working directory is absent
       - name: Check that every job succeeded
+        working-directory: ${{ runner.temp }}
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
